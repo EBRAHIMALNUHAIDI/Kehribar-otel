@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Rezervasyon')}"></head>
+<body class="page-booking" th:data-today="${today}">
+<header th:replace="~{fragments/layout :: nav(${page})}"></header>
+
+<main>
+    <section class="hero" aria-label="Oda seçimi ve rezervasyon">
+        <div class="hero-photos" aria-hidden="true">
+            <img th:each="type, it : ${types}" th:src="@{/assets/images/{f}(f=${type.imageFile})}" alt=""
+                 th:data-hero="${type.id}" th:classappend="${it.last} ? 'is-active'"
+                 th:attr="fetchpriority=${it.last} ? 'high' : 'low'" width="2000" height="1333">
+        </div>
+
+        <div class="hero-text">
+            <h1 id="heroName">Odalar ve süitler</h1>
+            <p id="heroMeta" class="hero-meta"></p>
+        </div>
+
+        <form id="bookingForm" class="booking" novalidate autocomplete="on">
+            <h2>Rezervasyon</h2>
+
+            <div class="date-field">
+                <div class="date-buttons">
+                    <button type="button" id="checkInButton" class="field-button" aria-haspopup="dialog" aria-expanded="false">
+                        <span class="field-label">Giriş tarihi</span>
+                        <span class="field-value" data-value>Tarih seçin</span>
+                    </button>
+                    <button type="button" id="checkOutButton" class="field-button" aria-haspopup="dialog" aria-expanded="false">
+                        <span class="field-label">Çıkış tarihi</span>
+                        <span class="field-value" data-value>Tarih seçin</span>
+                    </button>
+                </div>
+                <div id="calendar" class="calendar" role="dialog" aria-label="Takvim" hidden></div>
+                <p class="field-error" data-error="dates"></p>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="roomType">Oda tipi</label>
+                    <select id="roomType" name="roomTypeId">
+                        <option th:each="type : ${types}" th:value="${type.id}" th:text="${type.name}"
+                                th:data-name="${type.name}" th:data-rate="${type.nightlyRate}"
+                                th:data-capacity="${type.capacity}" th:data-size="${type.sizeSqm}"></option>
+                    </select>
+                </div>
+                <div class="field">
+                    <span class="field-label" id="guestLabel">Misafir sayısı</span>
+                    <div class="stepper" role="group" aria-labelledby="guestLabel">
+                        <button type="button" id="guestMinus" aria-label="Misafir azalt">−</button>
+                        <output id="guestCount">2</output>
+                        <button type="button" id="guestPlus" aria-label="Misafir artır">+</button>
+                    </div>
+                </div>
+            </div>
+            <p id="stock" class="stock" role="status"></p>
+
+            <div class="field">
+                <label for="guestName">Ad soyad</label>
+                <input id="guestName" name="guestName" type="text" autocomplete="name" placeholder="Adınız ve soyadınız" maxlength="100">
+                <p class="field-error" data-error="guestName"></p>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="phone">Telefon</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0555 000 00 00" maxlength="20">
+                    <p class="field-error" data-error="phone"></p>
+                </div>
+                <div class="field">
+                    <label for="email">E-posta</label>
+                    <input id="email" name="email" type="email" autocomplete="email" placeholder="ad@ornek.com" maxlength="120">
+                    <p class="field-error" data-error="email"></p>
+                </div>
+            </div>
+
+            <div class="price" aria-live="polite">
+                <span id="priceDetail"></span>
+                <strong id="priceTotal"></strong>
+            </div>
+            <p class="form-error" id="formError" role="alert"></p>
+            <button type="submit" class="btn btn-wide" id="submitButton">Rezervasyonu tamamla</button>
+        </form>
+
+        <div class="hero-thumbs" role="group" aria-label="Oda fotoğrafları">
+            <button type="button" th:each="type : ${types}" th:data-pick="${type.id}">
+                <img th:src="@{/assets/images/{f}(f=${type.imageFile})}" alt="" width="150" height="100">
+                <span th:text="${type.name}"></span>
+            </button>
+        </div>
+    </section>
+
+    <section class="rooms" id="odalar">
+        <h2>Odalar ve süitler</h2>
+        <div class="room-list">
+            <article th:each="type : ${types}" class="room">
+                <img th:src="@{/assets/images/{f}(f=${type.imageFile})}" th:alt="|${type.name} fotoğrafı|"
+                     width="2000" height="1333" loading="lazy">
+                <div class="room-body">
+                    <div class="room-title">
+                        <h3 th:text="${type.name}"></h3>
+                        <p class="room-rate"><strong th:data-money="${type.nightlyRate}"></strong> gecelik</p>
+                    </div>
+                    <p th:text="${type.description}"></p>
+                    <ul class="features">
+                        <li th:text="${type.sizeSqm} + ' m²'"></li>
+                        <li th:text="'En fazla ' + ${type.capacity} + ' kişi'"></li>
+                        <li th:each="feature : ${#strings.listSplit(type.features, '|')}" th:text="${feature}"></li>
+                    </ul>
+                    <div class="room-foot">
+                        <button type="button" class="btn btn-outline" th:data-pick="${type.id}" data-scroll
+                                th:attr="aria-label=${type.name} + ' için rezervasyon yap'">Bu odayı seç</button>
+                        <span class="muted" th:data-stock="${type.id}"></span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<dialog id="successDialog" class="dialog" aria-labelledby="successTitle">
+    <h2 id="successTitle">Rezervasyonunuz alındı</h2>
+    <p class="code" id="successCode"></p>
+    <dl id="successDetails" class="details"></dl>
+    <p class="muted">Bu kodu girişte resepsiyona söylemeniz yeterli.</p>
+    <button type="button" class="btn btn-wide" data-close>Tamam</button>
+</dialog>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/assets/js/rezervasyon.js}"></script>
+</body>
+</html>

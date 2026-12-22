@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title th:text="${title} + ' | Kehribar Palas'">Kehribar Palas</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/assets/images/simge.svg}">
+    <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+    <!-- Not deferred: it must be ready before the first image fails to load -->
+    <script th:src="@{/assets/js/common.js}"></script>
+</head>
+<body>
+
+<header th:fragment="nav(active)" class="site-nav">
+    <a class="brand" th:href="@{/}">Kehribar Palas</a>
+    <nav aria-label="Ana menü">
+        <a th:href="@{/}" th:attr="aria-current=${active == 'rezervasyon'} ? 'page' : null">Rezervasyon</a>
+        <a th:href="@{/resepsiyon}" th:attr="aria-current=${active == 'resepsiyon'} ? 'page' : null">Resepsiyon / Kasa</a>
+        <a th:href="@{/yonetici}" th:attr="aria-current=${active == 'yonetici'} ? 'page' : null">Yönetici Paneli</a>
+    </nav>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <p class="brand">Kehribar Palas</p>
+    <p>Giriş 14.00, çıkış 12.00. Ödeme çıkışta resepsiyonda alınır.</p>
+    <p class="muted">Kehribar Palas kurgusal bir oteldir, bu sitede gerçek rezervasyon yapılmaz.</p>
+</footer>
+
+</body>
+</html>

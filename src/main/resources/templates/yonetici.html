@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Yönetici Paneli')}"></head>
+<body class="page-manager">
+<header th:replace="~{fragments/layout :: nav(${page})}"></header>
+
+<main class="wrap">
+    <div class="page-head">
+        <h1>Yönetici Paneli</h1>
+        <div class="field field-inline">
+            <label for="month">Ay</label>
+            <select id="month"></select>
+        </div>
+    </div>
+    <p class="form-error" id="dashboardError" role="alert"></p>
+
+    <section class="kpis" aria-label="Aylık özet">
+        <div class="kpi kpi-main">
+            <h2>Aylık Toplam Gelir</h2>
+            <p class="kpi-value" id="revenue">–</p>
+            <p class="muted" id="revenueChange"></p>
+        </div>
+        <div class="kpi">
+            <h2>Rezervasyon sayısı</h2>
+            <p class="kpi-value" id="bookings">–</p>
+            <p class="muted" id="bookingsNote"></p>
+        </div>
+        <div class="kpi">
+            <h2>Doluluk oranı</h2>
+            <p class="kpi-value" id="occupancy">–</p>
+            <p class="muted" id="occupancyNote"></p>
+        </div>
+        <div class="kpi">
+            <h2>Ortalama gecelik fiyat</h2>
+            <p class="kpi-value" id="averageRate">–</p>
+            <p class="muted" id="expected"></p>
+        </div>
+    </section>
+
+    <section class="panel" aria-labelledby="chartTitle">
+        <div class="panel-head">
+            <h2 id="chartTitle">Günlük gelir</h2>
+            <div class="chart-tools">
+                <div class="filters" role="group" aria-label="Grafik görünümü">
+                    <button type="button" data-view="daily" aria-pressed="true">Günlük</button>
+                    <button type="button" data-view="category" aria-pressed="false">Oda kategorisi</button>
+                </div>
+                <div class="field field-inline" id="categoryFilterField">
+                    <label for="categoryFilter">Kategori</label>
+                    <select id="categoryFilter"></select>
+                </div>
+            </div>
+        </div>
+        <div class="chart-box"><canvas id="revenueChart" role="img" aria-label="Aylık gelir grafiği"></canvas></div>
+        <details class="chart-table">
+            <summary>Grafiği tablo olarak göster</summary>
+            <div class="table-scroll"><table id="chartTable"></table></div>
+        </details>
+    </section>
+
+    <section class="panel" aria-labelledby="categoryTitle">
+        <h2 id="categoryTitle">Kategori özeti</h2>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">Kategori</th>
+                    <th scope="col" class="num">Oda</th>
+                    <th scope="col" class="num">Satılan gece</th>
+                    <th scope="col" class="num">Doluluk</th>
+                    <th scope="col" class="num">Gelir</th>
+                </tr>
+                </thead>
+                <tbody id="categoryRows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" aria-labelledby="latestTitle">
+        <h2 id="latestTitle">Son rezervasyonlar</h2>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">Kod</th>
+                    <th scope="col">Misafir</th>
+                    <th scope="col">Oda</th>
+                    <th scope="col">Giriş</th>
+                    <th scope="col">Çıkış</th>
+                    <th scope="col">Durum</th>
+                    <th scope="col" class="num">Tutar</th>
+                </tr>
+                </thead>
+                <tbody id="latestRows"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/assets/js/chart.umd.min.js}"></script>
+<script th:src="@{/assets/js/yonetici.js}"></script>
+</body>
+</html>

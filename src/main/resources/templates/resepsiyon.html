@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Resepsiyon / Kasa')}"></head>
+<body class="page-desk">
+<header th:replace="~{fragments/layout :: nav(${page})}"></header>
+
+<main class="wrap">
+    <div class="page-head">
+        <div>
+            <h1>Resepsiyon / Kasa</h1>
+            <p class="muted" id="deskDate"></p>
+        </div>
+        <p class="muted" id="refreshInfo" role="status"></p>
+    </div>
+
+    <div class="desk">
+        <section class="board" aria-labelledby="boardTitle">
+            <div class="board-head">
+                <h2 id="boardTitle">Müsait Odalar</h2>
+                <div class="filters" role="group" aria-label="Duruma göre süz">
+                    <button type="button" data-filter="ALL" aria-pressed="true">Tüm odalar <b data-count="ALL"></b></button>
+                    <button type="button" data-filter="AVAILABLE" aria-pressed="false">Müsait <b data-count="AVAILABLE"></b></button>
+                    <button type="button" data-filter="RESERVED" aria-pressed="false">Rezerve <b data-count="RESERVED"></b></button>
+                    <button type="button" data-filter="OCCUPIED" aria-pressed="false">Dolu <b data-count="OCCUPIED"></b></button>
+                </div>
+            </div>
+            <div id="board"><p class="muted">Odalar yükleniyor…</p></div>
+        </section>
+
+        <aside class="arrivals" aria-labelledby="arrivalsTitle">
+            <h2 id="arrivalsTitle">Bugün beklenen misafirler</h2>
+            <div id="arrivals"></div>
+            <h2>Bugün çıkacaklar</h2>
+            <div id="departures"></div>
+        </aside>
+    </div>
+</main>
+
+<dialog id="walkInDialog" class="dialog" aria-labelledby="walkInTitle">
+    <form id="walkInForm" novalidate>
+        <h2 id="walkInTitle"></h2>
+        <p class="muted" id="walkInMeta"></p>
+        <div class="field">
+            <label for="walkInName">Misafirin adı soyadı</label>
+            <input id="walkInName" type="text" maxlength="100" placeholder="Ad ve soyad" autocomplete="off">
+            <p class="field-error" data-error="guestName"></p>
+        </div>
+        <div class="field">
+            <label for="walkInPhone">Telefon</label>
+            <input id="walkInPhone" type="tel" maxlength="20" placeholder="0555 000 00 00" autocomplete="off">
+            <p class="field-error" data-error="phone"></p>
+        </div>
+        <div class="field-row">
+            <div class="field">
+                <span class="field-label" id="nightsLabel">Gece</span>
+                <div class="stepper" role="group" aria-labelledby="nightsLabel" data-stepper="nights">
+                    <button type="button" data-step="-1" aria-label="Gece azalt">−</button>
+                    <output>1</output>
+                    <button type="button" data-step="1" aria-label="Gece artır">+</button>
+                </div>
+            </div>
+            <div class="field">
+                <span class="field-label" id="walkGuestsLabel">Misafir</span>
+                <div class="stepper" role="group" aria-labelledby="walkGuestsLabel" data-stepper="guests">
+                    <button type="button" data-step="-1" aria-label="Misafir azalt">−</button>
+                    <output>1</output>
+                    <button type="button" data-step="1" aria-label="Misafir artır">+</button>
+                </div>
+            </div>
+        </div>
+        <div class="price"><span id="walkInDetail"></span><strong id="walkInTotal"></strong></div>
+        <p class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-outline" data-close>Vazgeç</button>
+            <button type="submit" class="btn">Giriş yap</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="checkOutDialog" class="dialog" aria-labelledby="checkOutTitle">
+    <form id="checkOutForm" novalidate>
+        <h2 id="checkOutTitle"></h2>
+        <dl id="checkOutDetails" class="details"></dl>
+        <fieldset class="payment">
+            <legend>Ödeme yöntemi</legend>
+            <label><input type="radio" name="payment" value="CARD" checked> <span>Kredi kartı</span></label>
+            <label><input type="radio" name="payment" value="CASH"> <span>Nakit</span></label>
+            <label><input type="radio" name="payment" value="TRANSFER"> <span>Havale / EFT</span></label>
+        </fieldset>
+        <div class="price"><span id="checkOutDetail"></span><strong id="checkOutTotal"></strong></div>
+        <p class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-outline" data-close>Vazgeç</button>
+            <button type="submit" class="btn">Ödemeyi al ve çıkış yap</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="cancelDialog" class="dialog" aria-labelledby="cancelTitle">
+    <form id="cancelForm" novalidate>
+        <h2 id="cancelTitle">Rezervasyon iptal edilsin mi?</h2>
+        <p id="cancelText"></p>
+        <p class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-outline" data-close>Vazgeç</button>
+            <button type="submit" class="btn btn-danger">Rezervasyonu iptal et</button>
+        </div>
+    </form>
+</dialog>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/assets/js/resepsiyon.js}"></script>
+</body>
+</html>

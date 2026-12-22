@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sayfa açılamadı')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('')}"></header>
+<main class="error-page">
+    <h1 th:text="${status == 404} ? 'Bu sayfa bulunamadı' : 'Sayfa açılamadı'">Sayfa açılamadı</h1>
+    <p th:text="${status == 404} ? 'Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir.' : 'Sunucuda bir hata oluştu. Ayrıntı Eclipse konsolunda yazıyor.'"></p>
+    <a class="btn" th:href="@{/}">Rezervasyon sayfasına dön</a>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
